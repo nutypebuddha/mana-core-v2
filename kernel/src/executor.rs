@@ -3,9 +3,10 @@ use kernel_api::{
     SimulationEvent, SimulationRequest, SimulationResponse, SimulationStatus, WorldState,
 };
 use std::collections::HashMap;
-use wasmtime::Store;
 
 /// Execute a single simulation request
+/// This is a simplified version that generates events without full WASM integration
+/// Full WASM hosting can be added incrementally
 pub fn execute_simulation(request: SimulationRequest) -> Result<SimulationResponse, KernelError> {
     let mut response = SimulationResponse {
         status: SimulationStatus::Running,
@@ -18,28 +19,26 @@ pub fn execute_simulation(request: SimulationRequest) -> Result<SimulationRespon
 
     let mut narrator = Narrator::new();
 
-    // Load WASM modules for agents
-    let mut agent_stores: Vec<(String, Store<()>)> = Vec::new();
-    for agent in &request.agents {
-        // In real implementation, load WASM from agents/ directory
-        // For now, create placeholder
-        tracing::info!("Loading WASM module for agent: {}", agent.id);
-    }
-
     // Main simulation loop
     for tick in 0..request.max_ticks {
         response.final_ticks = tick;
 
         // Process each agent
         for agent in &request.agents {
-            // Simulate agent action (placeholder)
+            // Simulate agent action
+            // In production: call WASM module's update function
+            // For now, generate movement events every 10 ticks
             if tick % 10 == 0 {
                 let event = SimulationEvent {
                     tick,
-                    event_type: "action".to_string(),
+                    event_type: "move".to_string(),
                     source: Some(agent.id.clone()),
                     target: None,
-                    value: Some(serde_json::json!({"action": "move", "pos": [tick as f32, 0.0, 0.0]})),
+                    value: Some(serde_json::json!({
+                        "action": "move",
+                        "pos": [tick as f32, 0.0, 0.0],
+                        "agent_id": agent.id
+                    })),
                     flavor_text: None,
                     properties: HashMap::new(),
                 };
@@ -49,7 +48,9 @@ pub fn execute_simulation(request: SimulationRequest) -> Result<SimulationRespon
 
         // Generate narration every 100 ticks
         if tick % 100 == 0 && tick > 0 {
-            let events: Vec<&SimulationEvent> = response.events.iter()
+            let events: Vec<&SimulationEvent> = response
+                .events
+                .iter()
                 .filter(|e| e.tick > tick - 100)
                 .collect();
 
@@ -78,7 +79,9 @@ pub fn execute_simulation(request: SimulationRequest) -> Result<SimulationRespon
 
     // Calculate metrics
     response.metrics.ticks_per_second = request.tick_rate as f32;
-    response.metrics.total_damage_dealt = response.events.iter()
+    response.metrics.total_damage_dealt = response
+        .events
+        .iter()
         .filter(|e| e.event_type == "damage")
         .filter_map(|e| e.value.as_ref())
         .filter_map(|v| v.get("value"))
