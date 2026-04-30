@@ -1,26 +1,36 @@
-use kernel::run_kernel;
+use kernel::net;
 use kernel_api::SimulationRequest;
-use std::fs;
 use std::io::{self, Read};
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    // Read JSON from stdin or file
-    let input = if let Some(path) = std::env::args().nth(1) {
-        fs::read_to_string(path)?
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let args: Vec<String> = std::env::args().collect();
+
+    if args.len() > 1 && args[1] == "server" {
+        // Run TCP Server Mode
+        let port = if args.len() > 2 {
+            args[2].parse().unwrap_or(6969)
+        } else {
+            6969
+        };
+        eprintln!("[Mana-Kernel] Running in Server mode on port {}", port);
+        net::run_server(port).await?;
     } else {
-        let mut buf = String::new();
-        io::stdin().read_to_string(&mut buf)?;
-        buf
-    };
+        // Run Stdin/Stdout Mode
+        eprintln!("[Mana-Kernel] Running in Stdin mode. Use 'server' arg for networking.");
+        eprintln!("[Mana-Kernel] Pipe JSON input via stdin:");
+        eprintln!("  echo '{{\"tick_rate\":60,...}}' | cargo run -p kernel");
 
-    let mut json = input;
-    // simd_json requires unsafe block in Rust 2024
-    let request: SimulationRequest = unsafe { simd_json::from_str(&mut json)? };
+        let mut input = String::new();
+        io::stdin().read_to_string(&mut input)?;
 
-    let response = run_kernel(request)?;
+        let mut json = input;
+        let request: SimulationRequest = unsafe { simd_json::from_str(&mut json)? };
 
-    let output = serde_json::to_string_pretty(&response)?;
-    println!("{}", output);
+        let response = kernel::execute_simulation(request)?;
+        let output = serde_json::to_string_pretty(&response)?;
+        println!("{}", output);
+    }
 
     Ok(())
 }

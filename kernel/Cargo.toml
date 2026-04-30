@@ -10,15 +10,15 @@ description = "Mana-Core Headless Simulation Kernel with WASM runtime and LLM na
 kernel-api = { path = "../kernel-api", features = ["simd"] }
 wasmtime = { workspace = true }
 rayon = { workspace = true }
-tokio = { workspace = true }
+tokio = { workspace = true, features = ["full"] }
 ureq = { workspace = true }
 simd-json = { workspace = true }
 serde = { workspace = true }
-serde_json = { workspace = true }
 thiserror = { workspace = true }
 tracing = { workspace = true }
 uuid = { workspace = true }
 base64 = "0.22"
+serde_json = { workspace = true }
 
 [dev-dependencies]
 criterion = { version = "0.5", features = ["html_reports"] }
