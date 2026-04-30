@@ -1,0 +1,22 @@
+{
+  "tick_rate": 60,
+  "max_ticks": 100,
+  "scenario_id": "swarm_test",
+  "world_state": {
+    "seed": 42,
+    "terrain": "flat",
+    "weather": "clear"
+  },
+  "agents": [
+    {"id": "bot_01", "wasm_module": "patrol_bot.wasm", "stats": {"hp": 100}, "inventory": []},
+    {"id": "bot_02", "wasm_module": "patrol_bot.wasm", "stats": {"hp": 100}, "inventory": []},
+    {"id": "bot_03", "wasm_module": "patrol_bot.wasm", "stats": {"hp": 100}, "inventory": []},
+    {"id": "bot_04", "wasm_module": "patrol_bot.wasm", "stats": {"hp": 100}, "inventory": []},
+    {"id": "bot_05", "wasm_module": "patrol_bot.wasm", "stats": {"hp": 100}, "inventory": []},
+    {"id": "bot_06", "wasm_module": "patrol_bot.wasm", "stats": {"hp": 100}, "inventory": []},
+    {"id": "bot_07", "wasm_module": "patrol_bot.wasm", "stats": {"hp": 100}, "inventory": []},
+    {"id": "bot_08", "wasm_module": "patrol_bot.wasm", "stats": {"hp": 100}, "inventory": []},
+    {"id": "bot_09", "wasm_module": "patrol_bot.wasm", "stats": {"hp": 100}, "inventory": []},
+    {"id": "bot_10", "wasm_module": "patrol_bot.wasm", "stats": {"hp": 100}, "inventory": []}
+  ]
+}
