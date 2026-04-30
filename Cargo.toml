@@ -1,0 +1,58 @@
+[workspace]
+members = [
+    "kernel",
+    "kernel-api",
+    "bevy-client",
+]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85.0"
+license = "MIT OR Apache-2.0"
+authors = ["Your Name <you@example.com>"]
+
+[workspace.dependencies]
+# Kernel dependencies
+wasmtime = { version = "17", default-features = false, features = ["cranelift"] }
+rayon = "1.10"
+tokio = { version = "1", features = ["full"] }
+ureq = { version = "2", features = ["json"] }
+simd-json = "0.14"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = "0.1"
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Bevy client dependencies
+bevy = { version = "0.15", default-features = false, features = [
+    "bevy_window",
+    "bevy_winit",
+    "bevy_render",
+    "bevy_ui",
+    "bevy_text",
+    "bevy_asset",
+    "bevy_core_pipeline",
+    "bevy_pbr",
+    "bevy_sprite",
+    "tonemapping_luts",
+    "default_font",
+    "multi_threaded",
+    "png",
+    "x11",
+    "wayland",
+] }
+
+# API shared types
+kernel-api = { path = "kernel-api" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = true

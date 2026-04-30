@@ -1,0 +1,31 @@
+{
+  "tick_rate": 60,
+  "max_ticks": 1000,
+  "scenario_id": "wombat_strike_01",
+  "world_state": {
+    "seed": 12345,
+    "terrain": "forest_mud",
+    "weather": "raining"
+  },
+  "agents": [
+    {
+      "id": "player_01",
+      "wasm_module": "humanoid_combat_v1",
+      "stats": {
+        "hp": 100,
+        "pos": [10, 0, 10]
+      },
+      "inventory": ["rusty_sword"],
+      "input_script": "move_forward(), attack()"
+    },
+    {
+      "id": "enemy_01",
+      "wasm_module": "wombat_aggro_v1",
+      "stats": {
+        "hp": 50,
+        "pos": [15, 0, 10]
+      },
+      "ai_prompt": "Aggressive, flanking behavior"
+    }
+  ]
+}

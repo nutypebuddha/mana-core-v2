@@ -1,0 +1,19 @@
+[package]
+name = "kernel-api"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[features]
+simd = ["dep:simd-json"]
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+thiserror = { workspace = true }
+simd-json = { workspace = true, optional = true }
+
+[dev-dependencies]
+simd-json = { workspace = true }
