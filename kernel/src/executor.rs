@@ -5,8 +5,7 @@ use kernel_api::{
 use std::collections::HashMap;
 
 /// Execute a single simulation request
-/// This is a simplified version that generates events without full WASM integration
-/// Full WASM hosting can be added incrementally
+/// Generates events - WASM integration can be added incrementally
 pub fn execute_simulation(request: SimulationRequest) -> Result<SimulationResponse, KernelError> {
     let mut response = SimulationResponse {
         status: SimulationStatus::Running,
@@ -26,8 +25,6 @@ pub fn execute_simulation(request: SimulationRequest) -> Result<SimulationRespon
         // Process each agent
         for agent in &request.agents {
             // Simulate agent action
-            // In production: call WASM module's update function
-            // For now, generate movement events every 10 ticks
             if tick % 10 == 0 {
                 let event = SimulationEvent {
                     tick,
